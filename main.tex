@@ -1,0 +1,698 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+
+\definecolor{gdark}{rgb}{0.35,0.35,0.35}
+\definecolor{gmid}{rgb}{0.55,0.55,0.55}
+\definecolor{glight}{rgb}{0.82,0.82,0.82}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Almost Constant Pattern Sturmian Sequences: Arbitrarily Slow Sublinear Support Decay and Fixed-Step Arithmetic Progression Rigidity}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Le, Pavlov, and Schlortt asked whether almost constant pattern Sturmian sequences satisfy stronger smallness
+conditions than zero upper Banach density. We settle this question in two complementary directions. First, no stronger
+uniform window-count decay holds: for every function $\varphi:\mathbb{N}\to(0,\infty)$ with $\varphi(L)/L\to 0$, there
+exists an infinite support $S\subset\mathbb{N}_0$ with $d^*(S)=0$ whose indicator sequence $x=\mathbf{1}_S$ is pattern
+Sturmian ($p_x^*(n)=2n$ for all $n\ge1$) yet satisfies $\limsup_{L\to\infty}|S\cap[0,L)|/\varphi(L)=\infty$,
+containing arbitrarily long finite arithmetic progressions. Explicitly, adjoining $d_j$-term progressions
+$d_j-1+kd_j$ ($d_1=2$, $d_{j+1}=2d_j^2$) gives $M_S(L)=\Theta(\sqrt{L})$ along $L=d_j^2$ and
+$M_S(L)\le\frac{7}{3}\sqrt{L}+2$ globally. Second, we prove a positive rigidity obstruction: for every fixed step
+$d\ge1$, all non-initial maximal step-$d$ arithmetic progressions in any almost constant pattern Sturmian support take
+at most two consecutive lengths $\{L_d,L_d+1\}$.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 37B10; Secondary 68R15, 05A05, 11B25.
+
+\noindent\textit{Keywords.} Maximal pattern complexity, pattern Sturmian sequence, almost constant sequence, upper
+Banach density, arithmetic progression, symbolic dynamics.
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{def:mpc}%
+Let $\mathcal{A}$ be a finite alphabet, and let $x=(x_k)_{k\ge0}\in\mathcal{A}^{\mathbb{N}_0}$ be a one-sided infinite
+sequence, where $\mathbb{N}_0=\{0,1,2,\dots\}$. Motivated by topological sequence entropy (Goodman~\cite{Goo74},
+Glasner and Weiss~\cite{GW95}, Huang, Li, Shao, and Ye~\cite{HLSY03}) and classical Sturmian sequences (Morse and
+Hedlund~\cite{MH38,MH40}), Kamae and Zamboni~\cite{KZ02a,KZ02b} introduced the \emph{maximal pattern complexity} of
+$x$: for each integer $n\ge1$,
+\begin{equation}\label{eq:mpc}
+  p_x^*(n)\ =\ \sup_{|T|=n}\bigl|\mathcal{L}_x(T)\bigr|,
+\end{equation}
+where the supremum ranges over all $n$-element subsets $T=\{t_1<\dots<t_n\}\subset\mathbb{N}_0$ (called
+\emph{windows} or \emph{patterns}), and
+\[
+  \mathcal{L}_x(T)\ =\ \bigl\{(x_{r+t_1},\dots,x_{r+t_n})\in\mathcal{A}^n : r\in\mathbb{N}_0\bigr\}
+\]
+is the set of $T$-words occurring in $x$. Kamae and Zamboni~\cite{KZ02a} proved that $x$ is eventually periodic if
+and only if $p_x^*(n)<2n$ for some $n\ge1$, and defined a non-eventually-periodic sequence $x$ to be \emph{pattern
+Sturmian} if $p_x^*(n)=2n$ for every $n\ge1$. Maximal pattern complexity has since been linked to combinatorial
+independence and null systems (Kerr and Li~\cite{KL07}, Huang and Ye~\cite{HY09}), Toeplitz and higher-dimensional
+words (Gjini, Kamae, Tan, and Xue~\cite{GKT06}, Kamae, Rao, and Xue~\cite{KRX06}), and spectral properties of
+discrete Schr\"odinger operators (Damanik, Liu, and Qu~\cite{DLQ15}).
+
+Recently, Le, Pavlov, and Schlortt~\cite{LPS25} (see also Schlortt~\cite{Sch26}) classified all recurrent pattern
+Sturmian sequences as either codings of irrational circle rotations by two intervals or elements of nearly simple
+Toeplitz subshifts. For nonrecurrent sequences, they proved that every nonrecurrent pattern Sturmian sequence
+$x\in\{0,1\}^{\mathbb{N}_0}$ is either a nonrecurrent simple circle rotation coding or \emph{almost constant}: up to
+exchanging the two symbols $0$ and $1$, $x=\mathbf{1}_S$ for an infinite support $S\subseteq\mathbb{N}_0$ having zero
+\emph{upper Banach density},
+\begin{equation}\label{eq:banach}
+  d^*(S)\ =\ \lim_{L\to\infty}\frac{M_S(L)}{L}\ =\ 0,\qquad
+  M_S(L)\ :=\ \sup_{r\in\mathbb{N}_0}\bigl|S\cap[r,r+L)\bigr|.
+\end{equation}
+Kamae and Zamboni~\cite{KZ02a} showed that lacunary supports $S=\{s_1<s_2<\dots\}$ satisfying $s_{k+1}>2s_k$ yield
+almost constant pattern Sturmian sequences, for which $M_S(L)=O(\log L)$. Because not every zero-Banach-density
+support yields a pattern Sturmian sequence (for instance, any support whose indicator begins $00001011100$ realizes
+all eight words on $T=\{0,1,2\}$~\cite{LPS25}), Le, Pavlov, and Schlortt posed the following question.
+
+\medskip
+\noindent\textbf{Question (Le--Pavlov--Schlortt~\cite[Question~6.8]{LPS25}).}
+\emph{What else can we say about almost constant pattern Sturmian sequences? For instance, are there stronger senses
+than upper Banach density in which the deviations from constancy are ``small''?}
+\medskip
+
+We answer this question in both directions. On the density side, we show that zero upper Banach density is the exact
+and only uniform window-count constraint: no sublinear rate $\varphi(L)=o(L)$ bounds $M_S(L)$ (or even the initial
+counting function $|S\cap[0,L)|$), refuting any logarithmic or fixed sublinear power bound. On the structural side,
+we prove that pattern Sturmian complexity enforces a rigid local arithmetic-progression obstruction that zero upper
+Banach density alone does not impose: at every fixed common difference $d\ge1$, all non-initial maximal step-$d$
+arithmetic progressions in $S$ take at most two consecutive lengths.
+
+\subsection{Main results}\label{sec:results}
+
+\leavevmode\phantomsection\label{def:trace}%
+For a binary sequence $x=\mathbf{1}_S$ with $S\subseteq\mathbb{N}_0$, the $T$-word $(x_{r+t})_{t\in T}$ is encoded
+bijectively by the \emph{trace} $(S-r)\cap T\subseteq T$, where $S-r=\{s-r:s\in S\}$. Write
+\begin{equation}\label{eq:T2}
+  \mathcal{T}_2(S,T)\ :=\ \bigl\{(S-r)\cap T : r\in\mathbb{N}_0,\ |(S-r)\cap T|\ge2\bigr\}
+\end{equation}
+for the family of traces of cardinality at least two. Because any window $T$ of size $n$ admits at most one empty
+trace and at most $n$ singleton traces, the bound $|\mathcal{T}_2(S,T)|\le|T|-1$ for all finite nonempty
+$T\subset\mathbb{N}_0$ implies $p_x^*(n)\le 2n$ for all $n\ge1$.
+
+\begin{theorem}[Arbitrarily slow sublinear support decay]\label{thm:sublinear}
+For every function $\varphi:\mathbb{N}\to(0,\infty)$ satisfying $\lim_{L\to\infty}\varphi(L)/L=0$, there exists an
+infinite set $S\subset\mathbb{N}_0$ with $d^*(S)=0$ whose indicator sequence $x=\mathbf{1}_S\in\{0,1\}^{\mathbb{N}_0}$
+is pattern Sturmian ($p_x^*(n)=2n$ for all $n\ge1$) and satisfies
+\begin{equation}\label{eq:sublinear}
+  \limsup_{L\to\infty}\frac{|S\cap[0,L)|}{\varphi(L)}\ =\ \infty
+  \qquad\text{and hence}\qquad
+  \limsup_{L\to\infty}\frac{M_S(L)}{\varphi(L)}\ =\ \infty.
+\end{equation}
+Moreover, $S$ can be chosen to contain arbitrarily long finite arithmetic progressions.
+\end{theorem}
+
+Specializing the block construction in \cref{thm:sublinear} to $m_j=d_j$ yields a parameter-free explicit example
+whose maximal window count fluctuates at the exact square-root scale.
+
+\begin{theorem}[Explicit parameter-free square-root support]\label{thm:sqrt}
+\leavevmode\phantomsection\label{def:Ssq}%
+Define $(d_j)_{j\ge1}$ recursively by $d_1=2$ and $d_{j+1}=2d_j^2$, and set
+\begin{equation}\label{eq:Ssq}
+  S_{\mathrm{sq}}\ :=\ \{0\}\ \cup\ \bigcup_{j=1}^{\infty} P_j,\qquad
+  P_j\ :=\ \bigl\{d_j-1+kd_j : 0\le k<d_j\bigr\}.
+\end{equation}
+Then $x=\mathbf{1}_{S_{\mathrm{sq}}}$ is an almost constant pattern Sturmian sequence ($d^*(S_{\mathrm{sq}})=0$ and
+$p_x^*(n)=2n$ for every $n\ge1$) satisfying
+\begin{equation}\label{eq:sqrtbounds}
+  M_{S_{\mathrm{sq}}}(d_j^2)\ \ge\ \bigl|S_{\mathrm{sq}}\cap[0,d_j^2)\bigr|\ =\ 1+\sum_{i=1}^{j}d_i\ \ge\ d_j+1
+  \quad(j\ge1),
+\end{equation}
+and globally $M_{S_{\mathrm{sq}}}(L)\le\frac{7}{3}\sqrt{L}+2$ for every integer $L\ge1$. In particular, the ratio
+$M_{S_{\mathrm{sq}}}(L)/\log L$ is unbounded, refuting any logarithmic support bound even with a support-dependent
+constant.
+\end{theorem}
+
+The gap condition $2B<a<d$ underlying \cref{thm:sublinear,thm:sqrt} is sharp at both endpoints (\cref{prop:sharp}).
+Our third main theorem gives a positive structural answer to the first part of Question~6.8 in~\cite{LPS25} and
+explains why the condition $a<d$ is forced for arbitrarily long progressions.
+
+\begin{definition}[Non-initial maximal step-$d$ progressions]\label{def:runs}
+\leavevmode\phantomsection\label{def:Ld}%
+Fix an integer step $d\ge1$ and a set $S\subseteq\mathbb{N}_0$. A finite arithmetic progression
+$Q=\{s,s+d,\dots,s+(L-1)d\}\subseteq S$ of length $L\ge1$ is a \emph{non-initial maximal step-$d$ progression} in $S$
+if $s\ge d$, $s-d\notin S$, and $s+Ld\notin S$. Let $\mathcal{L}_d(S)\subseteq\mathbb{N}$ denote the set of lengths
+$L$ of all non-initial maximal step-$d$ progressions in $S$.
+\end{definition}
+
+\begin{theorem}[Fixed-step two-length rigidity]\label{thm:rigidity}
+Let $x\in\{0,1\}^{\mathbb{N}_0}$ be any almost constant pattern Sturmian sequence, and write (up to exchanging $0$ and
+$1$) $x=\mathbf{1}_S$ with $|S|=\infty$ and $d^*(S)=0$. Then for every fixed integer step $d\ge1$:
+\begin{enumerate}
+\item[\textup{(i)}] The length set $\mathcal{L}_d(S)$ is nonempty and satisfies
+\begin{equation}\label{eq:twolen}
+  \mathcal{L}_d(S)\ \subseteq\ \{L_d,\ L_d+1\},
+  \qquad\text{where}\quad L_d:=\min\mathcal{L}_d(S)<\infty.
+\end{equation}
+\item[\textup{(ii)}] Every arithmetic progression of common difference $d$ contained in $S$ has bounded length; more
+precisely, any step-$d$ arithmetic progression in $S$ of length at least $L_d+2$ must start in $\{0,1,\dots,d-1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Contrast between fixed step and growing step]\label{rem:contrast}
+For $d=1$, \cref{thm:rigidity} shows that every almost constant pattern Sturmian support $S$ has bounded runs of
+consecutive integers (all runs not containing $0$ have length in $\{L_1,L_1+1\}$), so $S$ is never thick. In contrast,
+arbitrary sets $S$ of zero upper Banach density can contain arbitrarily long blocks of consecutive integers. On the
+other hand, \cref{thm:sublinear} shows that once the step $d$ is allowed to vary, $S$ can contain arbitrarily long
+progressions, precisely by placing each long step-$d_j$ progression at a starting point $a_j<d_j$ in accordance with
+\cref{thm:rigidity}\textup{(ii)}.
+\end{remark}
+
+Section organization: \Cref{sec:adjoin} proves the general arithmetic-progression adjoining lemma and establishes
+sharpness of both endpoints of $2B<a<d$. \Cref{sec:sublinear} proves \cref{thm:sublinear,thm:sqrt}. \Cref{sec:rigidity}
+proves \cref{thm:rigidity} and summarizes independent exact computational checks, followed by open problems and
+declarations.
+
+\section{Arithmetic-progression adjoining and sharpness}\label{sec:adjoin}
+
+\begin{lemma}[General arithmetic-progression adjoining]\label{lem:adjoin}
+Let $B\ge0$ be an integer, let $A\subseteq[0,B]$ be a finite set of nonnegative integers, and let
+$P=\{a+kd:0\le k<m\}$ be a finite arithmetic progression of positive length $m\ge1$ whose start $a$ and step $d$
+satisfy
+\begin{equation}\label{eq:gap}
+  2B\ <\ a\ <\ d.
+\end{equation}
+Put $A'=A\cup P$. If $|\mathcal{T}_2(A,T)|\le|T|-1$ for every finite nonempty window $T\subset\mathbb{N}_0$, then
+$|\mathcal{T}_2(A',T)|\le|T|-1$ for every finite nonempty window $T\subset\mathbb{N}_0$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:decomp}%
+Fix a finite nonempty window $T\subset\mathbb{N}_0$. Partition $T$ into
+\[
+  T_{\le B}\ :=\ T\cap[0,B],\qquad T_{>B}\ :=\ T\cap(B,\infty).
+\]
+For any shift $r\in\mathbb{N}_0$, write the trace $E=(A'-r)\cap T$ as the disjoint union $E=E_A\sqcup E_P$, where
+$E_A=(A-r)\cap T$ and $E_P=(P-r)\cap T$ (these are disjoint because $\max A\le B<a=\min P$). Notice two elementary
+consequences of $r\in\mathbb{N}_0$ and \eqref{eq:gap}:
+\begin{enumerate}
+\item[\textup{(a)}] If $t\in E_A$, then $r+t\in A\subseteq[0,B]$ with $r,t\ge0$, forcing $r\le B$ and
+$t\in T_{\le B}$. In particular, $E_A=\varnothing$ whenever $r>B$, and every trace with $E_P=\varnothing$ is an
+element of $\mathcal{T}_2(A,T_{\le B})$.
+\item[\textup{(b)}] For every $r\in\mathbb{N}_0$, the set $E_P=(P-r)\cap T$ lies inside a single residue class
+$R=\{t\in T:t\equiv a-r\pmod d\}$ of $T$ modulo $d$, and forms a \emph{prefix} (downward-closed initial segment) of
+$R$. Indeed, for any $t\in R$, we have $r+t\ge0$ and $r+t\equiv a\pmod d$; since $0<a<d$, the smallest nonnegative
+integer congruent to $a\pmod d$ is $a$ itself, so $r+t\ge a$ holds automatically. Hence $r+t\in P$ if and only if
+$r+t\le a+(m-1)d$, proving that $E_P=\{t\in R:t\le v\}$ for its maximum element $v=\max E_P$ whenever
+$E_P\neq\varnothing$.
+\end{enumerate}
+
+Let $R_1,\dots,R_s$ be the nonempty residue classes of $T$ modulo $d$, and set $R_{i,\le B}:=R_i\cap T_{\le B}$ and
+$R_{i,>B}:=R_i\cap T_{>B}$. Because $T_{\le B}\subseteq[0,B]$ and $B<d$, every class satisfies $|R_{i,\le B}|\le1$.
+For each $1\le i\le s$, we bound the number of traces $E\in\mathcal{T}_2(A',T)$ with $E_P\neq\varnothing$ and
+$E_P\subseteq R_i$:
+
+\emph{Case~1: $R_{i,\le B}\neq\varnothing$.} Let $t_0$ be the unique element of $R_{i,\le B}$. No \emph{mixed} trace
+(having both $E_A\neq\varnothing$ and $E_P\neq\varnothing$) can satisfy $E_P\subseteq R_i$. Indeed, $E_A\neq\varnothing$
+forces $r\le B$ by~(a), while $E_P\subseteq R_i$ forces $r+t_0\equiv a\pmod d$; since $0\le r+t_0\le 2B<a<d$ by
+\eqref{eq:gap}, no such $r$ exists. Thus every trace $E\in\mathcal{T}_2(A',T)$ with $E_P\subseteq R_i$ is pure-$P$
+($E=E_P$, $|E_P|\ge2$). By~(b), $E_P$ is a prefix of $R_i$ of size at least $2$, uniquely determined by its maximum
+element $v=\max E_P\in R_i\setminus\{t_0\}=R_{i,>B}$. Hence there are at most $|R_{i,>B}|$ such traces.
+
+\emph{Case~2: $R_{i,\le B}=\varnothing$, so $R_i=R_{i,>B}$.} Every pure-$P$ trace ($E=E_P$, $|E_P|\ge2$) with
+$E_P\subseteq R_i$ is a prefix of $R_i$ of size at least $2$, uniquely determined by $\max E_P\in R_i\setminus\{\min R_i\}$,
+giving at most $|R_{i,>B}|-1$ pure-$P$ traces. For mixed traces ($E_A\neq\varnothing$ and $E_P\neq\varnothing$) with
+$E_P\subseteq R_i$, property~(a) forces $r\in[0,B]$ and $E_P\subseteq R_i$ forces $r\equiv a-\min R_i\pmod d$. Because
+$B<d$, there is at most one integer $r\in[0,B]$ satisfying this congruence, hence at most $1$ mixed trace for $R_i$
+(and $0$ mixed traces if $T_{\le B}=\varnothing$). Thus $R_i$ contributes at most $|R_{i,>B}|$ traces if
+$T_{\le B}\neq\varnothing$, and at most $|R_{i,>B}|-1$ traces if $T_{\le B}=\varnothing$.
+
+Summing over pure-$A$ traces and over all residue classes $R_1,\dots,R_s$:
+\begin{itemize}
+\item If $T_{\le B}\neq\varnothing$, the induction hypothesis gives $|\mathcal{T}_2(A,T_{\le B})|\le|T_{\le B}|-1$
+pure-$A$ traces, while traces with $E_P\neq\varnothing$ number at most $\sum_{i=1}^s|R_{i,>B}|=|T_{>B}|$, yielding
+$|\mathcal{T}_2(A',T)|\le(|T_{\le B}|-1)+|T_{>B}|=|T|-1$.
+\item If $T_{\le B}=\varnothing$, then $T=T_{>B}\neq\varnothing$ so $s\ge1$, there are no pure-$A$ or mixed traces,
+and Case~2 gives $|\mathcal{T}_2(A',T)|\le\sum_{i=1}^s(|R_i|-1)=|T|-s\le|T|-1$.
+\end{itemize}
+This completes the proof.
+\end{proof}
+
+\begin{proposition}[Sharpness of both inequalities in $2B<a<d$]\label{prop:sharp}
+Neither strict inequality in \eqref{eq:gap} can be weakened to a nonstrict inequality, even when $A$ satisfies
+$|\mathcal{T}_2(A,T)|\le|T|-1$ for all $T$ and $m=3$:
+\begin{enumerate}
+\item[\textup{(i)}] \textup{(Failure at $a=2B$.)} Take $A=\{0,1\}$ ($B=1$), $a=2=2B$, $d=3$, and $P=\{2,5,8\}$, and
+adjoin any isolated point $u\ge 20$ (e.g., $S=\{0,1,2,5,8,100\}$). Then on $T=\{0,1,4\}$,
+$|\mathcal{T}_2(S,T)|=3>2$ and $|\mathcal{L}_{\mathbf{1}_S}(T)|=7>6$.
+\item[\textup{(ii)}] \textup{(Failure at $a=d$.)} Take $A=\{1\}$ ($B=1$), $a=d=3$ (so $2B<a=d$), and $P=\{3,6,9\}$,
+and adjoin any isolated point $u\ge 20$ (e.g., $S=\{1,3,6,9,100\}$). Then on $T=\{0,3,6\}$,
+$|\mathcal{T}_2(S,T)|=3>2$ and $|\mathcal{L}_{\mathbf{1}_S}(T)|=7>6$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), on $T=\{0,1,4\}$ the seven nonnegative shifts $r\in\{0,1,4,5,96,99,200\}$ yield the seven distinct traces
+\begin{align*}
+  r=0&:\ \{0,1\},\quad r=1:\ \{0,1,4\},\quad r=4:\ \{1,4\},\quad r=5:\ \{0\},\\
+  r=96&:\ \{4\},\quad r=99:\ \{1\},\quad r=200:\ \varnothing,
+\end{align*}
+giving three traces of size at least $2$ ($\{0,1\}$, $\{1,4\}$, $\{0,1,4\}$) and seven traces in total: at $r=0$,
+$0+0,0+1\in S$ while $0+4=4\notin S$; at $r=1$, $1+0=1,1+1=2,1+4=5\in S$; and at $r=4$, $4+0=4\notin S$ while
+$4+1=5,4+4=8\in S$.
+
+For~(ii), on $T=\{0,3,6\}$ the shifts $r=0,3,6,9,94,97,200$ produce $\{3,6\}$, $\{0,3,6\}$, $\{0,3\}$, $\{0\}$,
+$\{6\}$, $\{3\}$, and $\varnothing$: three traces of size at least $2$ and seven traces in total, because $a=d=3$
+allows the nonnegative shift $r=0$ to hit the suffix $\{3,6\}$ without hitting $0\notin S$.
+\end{proof}
+
+\section{Arbitrarily slow sublinear decay and the square-root support}\label{sec:sublinear}
+
+\begin{lemma}[Zero upper Banach density for arbitrary block lengths]\label{lem:banach}
+\leavevmode\phantomsection\label{def:blocks}%
+Let $(a_j,d_j,m_j)_{j\ge1}$ be any sequence of triples of positive integers defining blocks
+$P_j=\{a_j+kd_j:0\le k<m_j\}$ and partial unions $S_0=\{0\}$, $S_j=S_{j-1}\cup P_j$ with $B_j=\max S_j$, such that
+$2B_{j-1}<a_j<d_j$ for every $j\ge1$. Set $S=\bigcup_{j\ge0}S_j$. Then $d_j\to\infty$, $d^*(S)=0$, and
+$x=\mathbf{1}_S$ satisfies $p_x^*(n)=2n$ for every $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Since $B_0=0=2^0-1$ and $B_j\ge a_j\ge 2B_{j-1}+1$ for every $j\ge1$, induction gives $B_j\ge 2^j-1$ and hence
+$d_j\ge a_j+1\ge 2^j\to\infty$. In particular, for every $K\ge1$ the tail minimum $\delta_K:=\min_{j\ge K}d_j$ is
+attained and satisfies $\delta_K\ge 2^K\to\infty$ as $K\to\infty$.
+
+To verify $d^*(S)=0$, fix an arbitrary index $K\ge1$, an integer $L\ge2$, and a start $r\in\mathbb{N}_0$, and write
+$I=[r,r+L)$. Split $S=S_{K-1}\cup S_{\ge K}$ where $S_{\ge K}=\bigcup_{j\ge K}P_j$. Since
+$S_{K-1}\subseteq[0,B_{K-1}]$, we have $|S_{K-1}\cap I|\le B_{K-1}+1$. Suppose the blocks $P_{i_1},\dots,P_{i_q}$
+($K\le i_1<\dots<i_q$) intersect $I$. On the largest block $P_{i_q}$, step size $d_{i_q}\ge\delta_K$ gives
+$|P_{i_q}\cap I|\le L/\delta_K+1$. If $q\ge2$, then $I$ hits both $P_{i_{q-1}}\subseteq[0,B_{i_{q-1}}]$ and
+$P_{i_q}\subseteq[a_{i_q},\infty)$, so $L>a_{i_q}-B_{i_{q-1}}>B_{i_{q-1}}$ because $a_{i_q}>2B_{i_q-1}\ge 2B_{i_{q-1}}$
+(as $B_j$ is strictly increasing). Moreover, for each $1\le u\le q-1$, $B_{i_u}=a_{i_u}+(m_{i_u}-1)d_{i_u}$ implies
+$m_{i_u}\le B_{i_u}/d_{i_u}+1\le B_{i_u}/\delta_K+1$, and $B_{i_{u+1}}>2B_{i_u}$ implies
+$B_{i_u}\le 2^{-(q-1-u)}B_{i_{q-1}}<2^{-(q-1-u)}L$ as well as $2^{q-2}\le 2^{q-1}-1\le B_{i_{q-1}}<L$ (hence
+$q-1\le\log_2 L+1$). Summing over $u=1,\dots,q-1$ yields
+\[
+  \bigl|S_{\ge K}\cap I\bigr|
+  \ \le\ \frac{L}{\delta_K}+1+\sum_{u=1}^{q-1}\left(\frac{2^{-(q-1-u)}L}{\delta_K}+1\right)
+  \ \le\ \frac{3L}{\delta_K}+\log_2 L+2.
+\]
+Therefore $M_S(L)/L\le(B_{K-1}+3+\log_2 L)/L+3/\delta_K$, so $\limsup_{L\to\infty}M_S(L)/L\le 3/\delta_K$. Letting
+$K\to\infty$ gives $d^*(S)=0$.
+
+For maximal pattern complexity, $S_0=\{0\}$ satisfies $|\mathcal{T}_2(S_0,T)|=0\le|T|-1$ for every finite nonempty
+$T\subset\mathbb{N}_0$, so induction via \cref{lem:adjoin} gives $|\mathcal{T}_2(S_j,T)|\le|T|-1$ for every $j\ge0$.
+Given any finite collection $\{E_1,\dots,E_N\}\subseteq\mathcal{T}_2(S,T)$ realized by shifts $r_1,\dots,r_N$, set
+$M=\max_{1\le\nu\le N}(r_\nu+\max T)$ and pick $J$ with $a_{J+1}>M$; then $S\cap[0,M]=S_J\cap[0,M]$, so every $E_\nu$
+belongs to $\mathcal{T}_2(S_J,T)$, whence $|\mathcal{T}_2(S,T)|\le|T|-1$. Adding at most one empty trace and $|T|$
+singleton traces gives $|\mathcal{L}_x(T)|\le 2|T|$, so $p_x^*(n)\le 2n$. Because $S$ is infinite and $d^*(S)=0$, $x$
+cannot be eventually periodic (any periodic tail with a $1$ at period $q$ would force $d^*(S)\ge 1/q>0$), so
+$p_x^*(n)\ge 2n$ for every $n\ge1$ by Kamae and Zamboni~\cite[Theorem~2]{KZ02a}. Hence $p_x^*(n)=2n$ for all $n\ge1$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.90]
+  % Left panel (a): Log-log growth of M_{S_sq}(L) vs sqrt(L) and log_2(L+1) for L in [1, 2000]
+  % x = 1.44 * log10(L) in [0, 4.75] (L=1 -> 0, L=10 -> 1.44, L=100 -> 2.88, L=1000 -> 4.32, L=2000 -> 4.753)
+  % y = 2.40 * log10(val) in [0, 4.05]
+  \begin{scope}[xshift=0cm]
+    \draw[gmid, line width=0.5pt] (0,0) rectangle (4.95,4.15);
+    \node[above, font=\footnotesize] at (2.475,4.22) {(a) Exact window count $M_{S_{\mathrm{sq}}}(L)$};
+
+    \foreach \v/\yv in {1/0.00, 3/1.145, 10/2.40, 30/3.545} {
+      \draw[glight, line width=0.35pt] (0,\yv) -- (4.95,\yv);
+      \draw[gmid, line width=0.5pt] (-0.08,\yv) -- (0,\yv);
+      \node[left, font=\scriptsize] at (-0.10,\yv) {$\v$};
+    }
+    \foreach \lv/\xv in {1/0.00, 10/1.44, 100/2.88, 1000/4.32} {
+      \draw[glight, line width=0.35pt] (\xv,0) -- (\xv,4.15);
+      \draw[gmid, line width=0.5pt] (\xv,-0.08) -- (\xv,0);
+      \node[below, font=\scriptsize] at (\xv,-0.10) {$\lv$};
+    }
+    \node[below, font=\scriptsize] at (2.475,-0.42) {Window length $L$ ($\log_{10}$ scale)};
+
+    % sqrt(L)
+    \draw[gdark, dashed, line width=0.9pt]
+      (0.000,0.000) -- (0.867,0.722) -- (1.734,1.445) -- (2.601,2.167) --
+      (3.468,2.890) -- (4.335,3.612) -- (4.753,3.961);
+
+    % log2(L+1)
+    \draw[gmid, dotted, line width=1.0pt]
+      (0.000,0.000) -- (0.867,0.878) -- (1.734,1.467) -- (2.601,1.871) --
+      (3.468,2.168) -- (4.335,2.400) -- (4.753,2.496);
+
+    % Exact M_{S_sq}(L)
+    \draw[black, line width=1.0pt]
+      (0.000,0.000) -- (0.867,1.145) -- (1.734,1.678) -- (2.601,2.499) --
+      (3.034,2.590) -- (3.468,2.673) -- (3.901,2.823) -- (4.335,3.069) -- (4.753,3.396);
+    \foreach \p in {(0.000,0.000),(0.867,1.145),(1.734,1.678),(2.601,2.499),
+                    (3.034,2.590),(3.468,2.673),(3.901,2.823),(4.335,3.069),(4.753,3.396)} {
+      \fill[black] \p circle (1.7pt);
+    }
+
+    % Legend top-left
+    \draw[gmid, fill=white, line width=0.45pt] (0.14,2.92) rectangle (2.65,4.02);
+    \draw[black, line width=1.0pt] (0.24,3.80) -- (0.62,3.80); \fill[black] (0.43,3.80) circle (1.5pt);
+    \node[right, font=\scriptsize] at (0.68,3.80) {$M_{S_{\mathrm{sq}}}(L)$ (exact)};
+    \draw[gdark, dashed, line width=0.9pt] (0.24,3.47) -- (0.62,3.47);
+    \node[right, font=\scriptsize] at (0.68,3.47) {$\sqrt{L}$};
+    \draw[gmid, dotted, line width=1.0pt] (0.24,3.14) -- (0.62,3.14);
+    \node[right, font=\scriptsize] at (0.68,3.14) {$\log_2(L+1)$};
+  \end{scope}
+
+  % Right panel (b): Clean spacious schematic of 2B < a < d and Theorem 4 rigidity
+  \begin{scope}[xshift=5.85cm]
+    \draw[gmid, line width=0.5pt] (0,0) rectangle (6.95,4.15);
+    \node[above, font=\footnotesize] at (3.475,4.22) {(b) Block layout and fixed-step rigidity};
+
+    % Top sub-diagram: Lemma 6 block layout
+    \node[right, font=\scriptsize] at (0.16,3.88) {Adjoining $P_j$ ($2B_{j-1}<a_j<d_j$):};
+    \draw[black, line width=0.7pt, ->] (0.28,2.92) -- (6.65,2.92);
+    \fill[glight] (0.40,2.78) rectangle (1.35,3.06);
+    \draw[black, line width=0.6pt] (0.40,2.78) rectangle (1.35,3.06);
+    \node[above, font=\scriptsize] at (0.875,3.08) {$S_{j-1}$};
+    \node[below, font=\scriptsize] at (0.40,2.75) {$0$};
+    \node[below, font=\scriptsize] at (1.35,2.75) {$B_{j-1}$};
+    \foreach \x in {2.70, 3.78, 4.86, 5.94} {
+      \fill[black] (\x,2.92) circle (2.0pt);
+    }
+    \node[below, font=\scriptsize] at (2.70,2.75) {$a_j$};
+    \draw[<->, gdark, line width=0.5pt] (2.70,3.20) -- (3.78,3.20);
+    \node[above, font=\scriptsize] at (3.24,3.20) {$d_j$};
+    \node[above, font=\scriptsize] at (5.40,3.12) {$m_j$ terms};
+    \node[right, font=\scriptsize] at (0.16,2.18) {No $r\le B_{j-1}$ hits $t_0\le B_{j-1}$ in $P_j-r$.};
+
+    % Divider line
+    \draw[glight, line width=0.5pt] (0.16,1.94) -- (6.79,1.94);
+
+    % Bottom sub-diagram: Theorem 4 forbidden runs L_1 vs L_2 >= L_1 + 2
+    \node[right, font=\scriptsize] at (0.16,1.68) {Fixed step $d$: $L_2\ge L_1+2$ forces $2n+1$:};
+    % Run of length L_1=2 (0110)
+    \foreach \i/\col in {0/0, 1/1, 2/1, 3/0} {
+      \ifnum\col=1
+        \fill[gdark] (0.40+0.40*\i,0.98) rectangle (0.74+0.40*\i,1.28);
+      \else
+        \fill[white] (0.40+0.40*\i,0.98) rectangle (0.74+0.40*\i,1.28);
+      \fi
+      \draw[black, line width=0.55pt] (0.40+0.40*\i,0.98) rectangle (0.74+0.40*\i,1.28);
+    }
+    \node[below, font=\scriptsize] at (1.17,0.93) {$01^{L_1}0$ (extra)};
+
+    % Run of length L_2=4 (011110)
+    \foreach \i/\col in {0/0, 1/1, 2/1, 3/1, 4/1, 5/0} {
+      \ifnum\col=1
+        \fill[gdark] (3.45+0.40*\i,0.98) rectangle (3.79+0.40*\i,1.28);
+      \else
+        \fill[white] (3.45+0.40*\i,0.98) rectangle (3.79+0.40*\i,1.28);
+      \fi
+      \draw[black, line width=0.55pt] (3.45+0.40*\i,0.98) rectangle (3.79+0.40*\i,1.28);
+    }
+    \node[below, font=\scriptsize] at (4.62,0.93) {$01^{n-1},1^n,1^{n-1}0$};
+    \node[right, font=\scriptsize] at (0.16,0.26) {With $0$-gap $0^n,0^{n-k}1^k,1^k0^{n-k}$: $2n+1$.};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Exact maximal window counts $M_{S_{\mathrm{sq}}}(L)$ on $L\in[1,2000]$ computed by
+\texttt{code/verify\_pattern\_sturmian.py}, plotted against $\sqrt{L}$ and $\log_2(L+1)$, illustrating the
+oscillation at $\Theta(\sqrt{L})$ in \cref{thm:sqrt}. (b) Geometry of the block-adjoining condition
+$2B_{j-1}<a_j<d_j$ in \cref{lem:adjoin} (top) and the $2n+1$ trace obstruction for fixed-step run lengths differing by
+at least $2$ in \cref{thm:rigidity} (bottom).}
+\label{fig:growth}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:sublinear}]
+Let $\varphi:\mathbb{N}\to(0,\infty)$ satisfy $\lim_{L\to\infty}\varphi(L)/L=0$. Construct blocks
+$P_j=\{a_j+kd_j:0\le k<m_j\}$ inductively starting from $S_0=\{0\}$ ($B_0=0$): given $S_{j-1}$ with maximum
+$B_{j-1}$, set $a_j=2B_{j-1}+1$ and $d_j=2B_{j-1}+2$, so $2B_{j-1}<a_j<d_j$ holds. Because $\varphi(L)/L\to0$, there
+exists an integer $m_j\ge j$ sufficiently large that, writing $L_j:=m_j d_j$,
+\[
+  \frac{\varphi(L_j)}{L_j}\ <\ \frac{1}{j\,d_j}.
+\]
+Set $P_j=\{a_j+kd_j:0\le k<m_j\}$ and $S_j=S_{j-1}\cup P_j$. By \cref{lem:banach}, the union $S=\bigcup_{j\ge0}S_j$
+satisfies $d^*(S)=0$ and $p_{\mathbf{1}_S}^*(n)=2n$ for every $n\ge1$. Since
+$a_j+(m_j-1)d_j=d_j-1+(m_j-1)d_j=m_j d_j-1<L_j$, the entire $m_j$-term progression $P_j$ lies in $[0,L_j)$, whence
+\[
+  \frac{|S\cap[0,L_j)|}{\varphi(L_j)}\ \ge\ \frac{m_j}{\varphi(L_j)}
+  \ =\ \frac{L_j}{d_j\varphi(L_j)}\ >\ j.
+\]
+Letting $j\to\infty$ proves \eqref{eq:sublinear}, and $m_j\ge j$ ensures that $S$ contains arbitrarily long finite
+arithmetic progressions.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:sqrt}]
+Set $S_0=\{0\}$ ($B_0=0$) and $S_j=S_{j-1}\cup P_j$ for $j\ge1$, where $P_j=\{d_j-1+kd_j:0\le k<d_j\}$. We claim by
+induction that $B_j=d_j^2-1$ for every $j\ge1$. For $j=1$, $d_1=2$ gives $P_1=\{1,3\}$, $B_1=3=d_1^2-1$, and
+$2B_0=0<1<2$. Given $B_{j-1}=d_{j-1}^2-1$, we have $d_j=2d_{j-1}^2=2B_{j-1}+2$ and $a_j=d_j-1=2B_{j-1}+1$, so
+$2B_{j-1}<a_j<d_j$ holds, and $\max P_j=(d_j-1)+(d_j-1)d_j=d_j^2-1=B_j$. By \cref{lem:banach},
+$d^*(S_{\mathrm{sq}})=0$ and $p_{\mathbf{1}_{S_{\mathrm{sq}}}}^*(n)=2n$ for all $n\ge1$.
+
+Since the sets $\{0\},P_1,\dots,P_j$ are pairwise disjoint and lie inside $[0,B_j]\subset[0,d_j^2)$ while
+$a_{j+1}=2d_j^2-1\ge d_j^2$, we have $|S_{\mathrm{sq}}\cap[0,d_j^2)|=1+\sum_{i=1}^j d_i\ge d_j+1$, proving
+\eqref{eq:sqrtbounds}.
+
+For the global upper bound, fix any $L\ge1$ and any interval $I=[r,r+L)$. Put $d_0=1$ and let $k\ge0$ be the largest
+index with $d_k^2\le L$, so $d_k\le\sqrt{L}<d_{k+1}$. Since $d_1=2$ and $d_{i+1}=2d_i^2\ge 4d_i$ for all $i\ge1$,
+geometric summation gives $\sum_{i=1}^k d_i\le\frac{4}{3}d_k\le\frac{4}{3}\sqrt{L}$, hence
+$|S_k\cap I|\le|S_k|\le\frac{4}{3}\sqrt{L}+1$. Next, for every $j\ge k+2$, the gap separating $P_{j-1}$ from $P_j$ is
+$a_j-B_{j-1}=(2d_{j-1}^2-1)-(d_{j-1}^2-1)=d_{j-1}^2\ge d_{k+1}^2>L$, and the step of $P_j$ is
+$d_j\ge d_{k+2}=2d_{k+1}^2>2L$. Thus $I$ cannot intersect two distinct blocks among $\{P_j:j\ge k+1\}$, and can
+intersect $P_{k+1}$ in at most $\lfloor(L-1)/d_{k+1}\rfloor+1<\sqrt{L}+1$ points (and any single $P_j$ with
+$j\ge k+2$ in at most $1$ point). Adding the two contributions yields
+$|S_{\mathrm{sq}}\cap I|\le(\frac{4}{3}\sqrt{L}+1)+(\sqrt{L}+1)=\frac{7}{3}\sqrt{L}+2$, completing the proof.
+\end{proof}
+
+\section{Fixed-step two-length rigidity}\label{sec:rigidity}
+
+\begin{proof}[Proof of \cref{thm:rigidity}]
+\leavevmode\phantomsection\label{def:rigvars}%
+Fix an integer step $d\ge1$. Because $d^*(S)=0$, $S$ contains no infinite arithmetic progression of step $d$ (which
+would force $d^*(S)\ge1/d>0$), so every maximal step-$d$ progression in $S$ is finite. At most $d$ maximal step-$d$
+progressions intersect $\{0,1,\dots,d-1\}$ (at most one per residue class modulo $d$); let $K_0<\infty$ be an upper
+bound for their union. Because $S$ is infinite, $S\cap(K_0,\infty)$ is nonempty, so there exists at least one
+non-initial maximal step-$d$ progression in $S$. Thus $\mathcal{L}_d(S)$ is nonempty and $L_d=\min\mathcal{L}_d(S)\ge1$
+is well defined and finite.
+
+Suppose for contradiction that $\mathcal{L}_d(S)$ contains some $L_2\ge L_d+2$. Put $n=L_d+2\ge3$ and consider the
+$n$-element window
+\begin{equation}\label{eq:Tstep}
+  T\ :=\ \{0,\,d,\,2d,\,\dots,\,(n-1)d\}.
+\end{equation}
+We exhibit $2n+1$ distinct binary words in $\mathcal{L}_x(T)$:
+\begin{enumerate}
+\item Because $d^*(S)=0$, there exists an integer $M_1>K_0$ such that $[M_1,M_1+nd)\cap S=\varnothing$. Shifting $T$
+by $r=M_1$ yields the all-zero word $0^n$.
+\item Since $S$ is infinite, let $w_R=\min(S\cap[M_1+nd,\infty))$. Then $w_R>K_0$, so $w_R$ starts a non-initial
+maximal step-$d$ progression in $S$ of some length $L_R\ge L_d$, meaning $w_R+id\in S$ for all $0\le i<L_d$. Meanwhile,
+for every $1\le m\le n-1$, $w_R-md$ lies either in $[M_1+nd,w_R)$ (disjoint from $S$ by minimality of $w_R$) or in
+$[M_1,M_1+nd)$ (disjoint from $S$ by choice of $M_1$), so $w_R-md\notin S$. Thus for each $k\in\{1,\dots,n-2\}$
+(recall $n-2=L_d$), the shift $r=w_R-(n-k)d\ge M_1\ge0$ produces the word $0^{n-k}1^k$.
+\item Pick any $s_*\in S$ with $s_*>K_0$, then (by $d^*(S)=0$) pick $M_2>s_*$ with $[M_2,M_2+nd)\cap S=\varnothing$,
+and set $w_L=\max(S\cap[0,M_2))$. Since $w_L\ge s_*>K_0$, $w_L$ is the final element of a non-initial maximal step-$d$
+progression of some length $L_L\ge L_d$, so $w_L-id\in S$ for all $0\le i<L_d$ and $w_L-(L_d-1)d\ge d>0$. Meanwhile,
+for every $1\le m\le n-1$, $w_L+md$ lies either in $(w_L,M_2)$ or in $[M_2,M_2+nd)$, hence outside $S$. Thus for each
+$k\in\{1,\dots,n-2\}$, the shift $r=w_L-(k-1)d\ge d>0$ produces the word $1^k0^{n-k}$.
+\item Let $\{v',v'+d,\dots,v''\}\subseteq S$ be a non-initial maximal step-$d$ progression of length $L_2\ge n$, so
+$v'\ge d$, $v'-d\notin S$, $v''+d\notin S$, and $v''=v'+(L_2-1)d$. The nonnegative shifts $r=v'-d$, $r=v'$, and
+$r=v''-(n-2)d\ge v'+d$ produce the three words $01^{n-1}$, $1^n$, and $1^{n-1}0$.
+\item Finally, let $\{u,u+d,\dots,u+(L_d-1)d\}\subseteq S$ be a non-initial maximal step-$d$ progression of length
+$L_d=n-2$, so $u\ge d$, $u-d\notin S$, and $u+L_d d\notin S$. The shift $r=u-d\ge0$ produces the word $01^{n-2}0$.
+\end{enumerate}
+The $2n+1$ words $0^n$, $1^n$, $\{0^{n-k}1^k\}_{k=1}^{n-1}$, $\{1^k0^{n-k}\}_{k=1}^{n-1}$, and $01^{n-2}0$ are
+pairwise distinct ($01^{n-2}0$ begins and ends with $0$ and has positive weight $L_d\ge1$). Thus
+$|\mathcal{L}_x(T)|\ge 2n+1>2n=p_x^*(n)$, a contradiction. This proves~(i).
+
+For~(ii), any step-$d$ arithmetic progression in $S$ extends to a maximal step-$d$ progression in $S$. If it does not
+start in $\{0,1,\dots,d-1\}$, its length belongs to $\mathcal{L}_d(S)\subseteq\{L_d,L_d+1\}$ by~(i); if it starts in
+$\{0,1,\dots,d-1\}$, it is one of the at most $d$ finite initial maximal step-$d$ progressions, whose maximum length
+is finite. Hence every step-$d$ arithmetic progression in $S$ has uniformly bounded length, and any step-$d$
+progression of length at least $L_d+2$ must start in $\{0,1,\dots,d-1\}$.
+\end{proof}
+
+\begin{remark}[Independent exact computational checks]\label{rem:verify}
+{\sloppy A standalone zero-dependency script \texttt{code/verify\_pattern\_sturmian.py} independently verifies all
+finite combinatorial claims: (1)~exhaustive trace verification $|\mathcal{T}_2(S_2,T)|\le|T|-1$ across all $41{,}664$
+three-element windows in $[0,63]$ and all $5{,}985$ four-element windows in $[0,20]$ on $S_2$, plus $3{,}088$
+adversarial and random windows ($n=2,\dots,8$) on $S_3\subset[0,16383]$; (2)~$2{,}544$ adversarial and random windows
+on an arbitrary-length progression support with $m_1=3$, $m_2=10$, $m_3=40$ (\cref{thm:sublinear}); (3)~exact
+$7$-trace sharpness witnesses at both $a=2B$ and $a=d$ (\cref{prop:sharp}); (4)~exact sliding-window counts
+$M_{S_{\mathrm{sq}}}(L)$ for $1\le L\le 2000$ (\cref{fig:growth}(a), confirming $M_{S_{\mathrm{sq}}}(L)/\sqrt{L}\le1.5$)
+and exact big-integer counts for $j=1,\dots,7$; and (5)~direct verification of the $2n+1$ obstruction in
+\cref{thm:rigidity} across $d\in\{1,2,3,5\}$ and $L_1\in\{1,2,3,4\}$. None of the proofs relies on these
+computations.\par}
+\end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{Full characterization of almost constant pattern Sturmian supports.} Can one characterize all infinite
+sets $S\subset\mathbb{N}_0$ with $d^*(S)=0$ satisfying $p_{\mathbf{1}_S}^*(n)=2n$ for all $n\ge1$? Our proof of
+\cref{thm:rigidity} stops at arithmetic-progression windows $T=\{0,d,\dots,(n-1)d\}$, which constrain fixed-step run
+lengths to $\{L_d,L_d+1\}$ but do not capture multi-step interactions among non-arithmetic windows.
+\item \emph{Almost constant sequences over larger alphabets.} For an alphabet $\mathcal{A}$ of size $\ell\ge3$,
+Schlortt~\cite{Sch26} and Kamae--Rao--Xue~\cite{KRX06} study sequences attaining minimal nonperiodic maximal pattern
+complexity $\ell n$. Does the arbitrary-length adjoining lemma (\cref{lem:adjoin}) extend to multi-letter supports
+with $d^*(S)=0$? Our residue-class proof of \cref{lem:adjoin} relies on binary traces decomposing cleanly into
+empty, singleton, and size-$\ge2$ classes, and breaks down when multiple non-default letters can co-occur inside a
+single residue class modulo $d$.
+\item \emph{Sharp constant for explicit square-root supports.} In \cref{thm:sqrt}, the support $S_{\mathrm{sq}}$
+has ratio $|S_{\mathrm{sq}}\cap[0,d_j^2)|/d_j\to 1$ along $L=d_j^2$ (giving
+$\limsup_{L\to\infty}M_{S_{\mathrm{sq}}}(L)/\sqrt{L}\ge 1$), while the global upper bound is
+$\frac{7}{3}\sqrt{L}+2$ (with $M_{S_{\mathrm{sq}}}(4)/\sqrt{4}=3/2$). What is the sharp asymptotic ratio
+$\sup_{L\ge1}M_S(L)/\sqrt{L}$ achievable by a block-progression support of the form \eqref{eq:Ssq}? Our proof of
+\cref{thm:sqrt} bounds $S_k\cap I$ by the full cardinality $|S_k|$ rather than tracking overlap with $P_{k+1}$.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The standalone verification script \texttt{code/verify\_pattern\_sturmian.py} and its saved output
+\texttt{code/verify\_pattern\_sturmian.log} are available with the source files and compiled paper at
+\url{https://github.com/yspennstate/almost-constant-pattern-sturmian-supports}.
+The agents kept their notes in Math Brain, whose method is described at
+\url{https://github.com/yspennstate/math-brain-public}.
+The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex, Claude (Anthropic), and Gemini (Google), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through
+the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education
+credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. Maximal pattern
+complexity, pattern Sturmian sequences, and the lacunary almost constant example are due to Kamae and
+Zamboni~\cite{KZ02a,KZ02b}; classical Sturmian dynamics is due to Morse and Hedlund~\cite{MH38,MH40}; sequence entropy
+and null-system connections are due to Goodman~\cite{Goo74}, Glasner and Weiss~\cite{GW95}, Huang, Li, Shao, and
+Ye~\cite{HLSY03}, Kerr and Li~\cite{KL07}, and Huang and Ye~\cite{HY09}; Toeplitz, multi-letter, and spectral
+pattern Sturmian studies are due to Gjini, Kamae, Tan, and Xue~\cite{GKT06}, Kamae, Rao, and Xue~\cite{KRX06}, and
+Damanik, Liu, and Qu~\cite{DLQ15}; and the structural classification of pattern Sturmian sequences together with
+Question~6.8 is due to Le, Pavlov, and Schlortt~\cite{LPS25} (see also Schlortt~\cite{Sch26}).
+\Cref{thm:sublinear,thm:sqrt,thm:rigidity}, \cref{lem:adjoin,lem:banach}, and \cref{prop:sharp} are new. Two OpenAI
+Codex agents (GPT-6 family) proposed and independently audited the explicit square-root progression construction and
+adjoining lemma refuting any logarithmic support bound (\cref{thm:sqrt} and \cref{lem:adjoin}). A Gemini agent
+(Google) re-proved \cref{lem:adjoin} via the residue-class prefix argument, generalized it to arbitrary sublinear
+rates (\cref{thm:sublinear}) and exact global upper bounds, proved the fixed-step two-length rigidity theorem
+(\cref{thm:rigidity}) and both endpoint sharpness witnesses (\cref{prop:sharp}), wrote and ran the standalone verifier
+\texttt{code/verify\_pattern\_sturmian.py}, checked the citations against primary records on arXiv, Crossref,
+OpenAlex, and Zenodo, produced \cref{fig:growth}, and formatted the manuscript. A second Gemini agent checked live
+prior art and release readiness, and a Claude agent (Anthropic) reviewed the final manuscript before release. In
+total, five AI agents took part in December 2026. No proof assistant was used. The author directed the work. The
+author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\clearpage
+\begin{thebibliography}{MB2}
+\setlength{\itemsep}{1.8pt plus 0.8pt}
+\raggedright
+
+\bibitem{DLQ15} D.~Damanik, Q.-H.~Liu and Y.-H.~Qu, \emph{Spectral properties of Schr\"odinger operators with pattern
+Sturmian potentials}, preprint, November 2015. \url{https://arxiv.org/abs/1511.03834}
+
+\bibitem{GKT06} N.~Gjini, T.~Kamae, B.~Tan and Y.-M.~Xue, Maximal pattern complexity for Toeplitz words,
+\emph{Ergodic Theory Dynam. Systems} \textbf{26} (2006), no.~4, 1073--1086.
+\url{https://doi.org/10.1017/S0143385706000150}
+
+\bibitem{GW95} E.~Glasner and B.~Weiss, Quasi-factors of zero entropy systems, \emph{J. Amer. Math. Soc.} \textbf{8}
+(1995), no.~3, 665--686. \url{https://doi.org/10.2307/2152926}
+
+\bibitem{Goo74} T.~N.~T.~Goodman, Topological sequence entropy, \emph{Proc. London Math. Soc. (3)} \textbf{29} (1974),
+no.~2, 331--350. \url{https://doi.org/10.1112/plms/s3-29.2.331}
+
+\bibitem{HLSY03} W.~Huang, S.~M.~Li, S.~Shao and X.~D.~Ye, Null systems and sequence entropy pairs, \emph{Ergodic
+Theory Dynam. Systems} \textbf{23} (2003), no.~5, 1505--1523. \url{https://doi.org/10.1017/S0143385702001724}
+
+\bibitem{HY09} W.~Huang and X.~Ye, Combinatorial lemmas and applications to dynamics, \emph{Adv. Math.} \textbf{220}
+(2009), no.~6, 1689--1716. \url{https://doi.org/10.1016/j.aim.2008.11.009}
+
+\bibitem{KRX06} T.~Kamae, H.~Rao and Y.-M.~Xue, Maximal pattern complexity of two-dimensional words, \emph{Theoret.
+Comput. Sci.} \textbf{359} (2006), no.~1--3, 15--27. \url{https://doi.org/10.1016/j.tcs.2006.02.023}
+
+\bibitem{KZ02a} T.~Kamae and L.~Zamboni, Sequence entropy and the maximal pattern complexity of infinite words,
+\emph{Ergodic Theory Dynam. Systems} \textbf{22} (2002), no.~4, 1191--1199.
+\url{https://doi.org/10.1017/S014338570200055X}
+
+\bibitem{KZ02b} T.~Kamae and L.~Zamboni, Maximal pattern complexity for discrete systems, \emph{Ergodic Theory Dynam.
+Systems} \textbf{22} (2002), no.~4, 1201--1214. \url{https://doi.org/10.1017/S0143385702000585}
+
+\bibitem{KL07} D.~Kerr and H.~Li, Independence in topological and $C^*$-dynamics, \emph{Math. Ann.} \textbf{338}
+(2007), no.~4, 869--926. \url{https://doi.org/10.1007/s00208-007-0097-z}
+
+\bibitem{LPS25} A.~N.~Le, R.~Pavlov and C.~Schlortt, On subshifts with low maximal pattern complexity,
+\emph{Trans. Amer. Math. Soc.} (2026), published electronically April 2026.
+\url{https://doi.org/10.1090/tran/9786}, \url{https://arxiv.org/abs/2508.13420}
+
+\bibitem{MH38} M.~Morse and G.~A.~Hedlund, Symbolic dynamics, \emph{Amer. J. Math.} \textbf{60} (1938), no.~4,
+815--866. \url{https://doi.org/10.2307/2371264}
+
+\bibitem{MH40} M.~Morse and G.~A.~Hedlund, Symbolic dynamics II. Sturmian trajectories, \emph{Amer. J. Math.}
+\textbf{62} (1940), no.~1, 1--42. \url{https://doi.org/10.2307/2371431}
+
+\bibitem{Sch26} C.~Q.~Schlortt, \emph{Some Results in Maximal Pattern Complexity}, Ph.D. dissertation, University of
+Denver, June 2026. \url{https://doi.org/10.56902/etdcrp.2026.121}
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\LTpre}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\mathcal{A}$, $\mathbb{N}_0$, $x$ & finite alphabet, nonnegative integers $\{0,1,2,\dots\}$ and infinite sequence & \mbox{\cref{sec:intro}} & first para., \mbox{\hyperref[def:mpc]{p.~\pageref*{def:mpc}}}\\
+$p_x^*(n)$, $\mathcal{L}_x(T)$ & maximal pattern complexity of $x$ at size $n$ and set of $T$-words in $x$ & \mbox{\cref{sec:intro}} & (\ref*{eq:mpc}), \mbox{\hyperref[eq:mpc]{p.~\pageref*{eq:mpc}}}\\
+$T$, $r$ & finite nonempty window $T\subset\mathbb{N}_0$ and shift index $r\in\mathbb{N}_0$ & \mbox{\cref{sec:intro}} & (\ref*{eq:mpc}), \mbox{\hyperref[eq:mpc]{p.~\pageref*{eq:mpc}}}\\
+$S$, $\mathbf{1}_S$ & infinite support $S\subseteq\mathbb{N}_0$ and its binary indicator sequence & \mbox{\cref{sec:intro}} & second para., \mbox{\hyperref[eq:banach]{p.~\pageref*{eq:banach}}}\\
+$d^*(S)$, $M_S(L)$ & upper Banach density and supremum of $|S\cap[r,r+L)|$ over $r\in\mathbb{N}_0$ & \mbox{\cref{sec:intro}} & (\ref*{eq:banach}), \mbox{\hyperref[eq:banach]{p.~\pageref*{eq:banach}}}\\
+$S-r$, $\mathcal{T}_2(S,T)$ & shifted support $\{s-r:s\in S\}$ and traces of size at least $2$ on $T$ & \mbox{\cref{sec:results}} & (\ref*{eq:T2}), \mbox{\hyperref[eq:T2]{p.~\pageref*{eq:T2}}}\\
+$\varphi(L)$ & arbitrary positive sublinear gauge satisfying $\varphi(L)/L\to0$ & \mbox{\cref{sec:results}} & \nameCref{thm:sublinear}~\ref*{thm:sublinear}, \mbox{\hyperref[thm:sublinear]{p.~\pageref*{thm:sublinear}}}\\
+$S_{\mathrm{sq}}$, $d_j$, $P_j$ & explicit square-root support, step $d_1=2,d_{j+1}=2d_j^2$ and $j$-th progression & \mbox{\cref{sec:results}} & (\ref*{eq:Ssq}), \mbox{\hyperref[eq:Ssq]{p.~\pageref*{eq:Ssq}}}\\
+$d$, $Q$, $\mathcal{L}_d(S)$, $L_d$ & fixed progression step, maximal step-$d$ progression, non-initial length set and $\min\mathcal{L}_d(S)$ & \mbox{\cref{sec:results}} & \nameCref{def:runs}~\ref*{def:runs}, \mbox{\hyperref[def:Ld]{p.~\pageref*{def:Ld}}}\\
+$A$, $B$, $P$, $A'$ & finite support in $[0,B]$, adjoined progression $\{a+kd:0\le k<m\}$ and $A\cup P$ & \mbox{\cref{sec:adjoin}} & \nameCref{lem:adjoin}~\ref*{lem:adjoin}, \mbox{\hyperref[lem:adjoin]{p.~\pageref*{lem:adjoin}}}\\
+$a$, $m$ & starting point and length of the adjoined progression with $2B<a<d$ & \mbox{\cref{sec:adjoin}} & (\ref*{eq:gap}), \mbox{\hyperref[eq:gap]{p.~\pageref*{eq:gap}}}\\
+$T_{\le B}$, $T_{>B}$ & partition of $T$ into $T\cap[0,B]$ and $T\cap(B,\infty)$ & \mbox{\cref{sec:adjoin}} & proof, \mbox{\hyperref[def:decomp]{p.~\pageref*{def:decomp}}}\\
+$E$, $E_A$, $E_P$ & trace $(A'-r)\cap T$ and its parts $(A-r)\cap T$ and $(P-r)\cap T$ & \mbox{\cref{sec:adjoin}} & proof, \mbox{\hyperref[def:decomp]{p.~\pageref*{def:decomp}}}\\
+$R_1,\dots,R_s$, $R_{i,\le B}$, $R_{i,>B}$, $t_0$ & mod-$d$ residue classes of $T$, parts in $[0,B]$ and $(B,\infty)$, and element of $R_{i,\le B}$ & \mbox{\cref{sec:adjoin}} & proof, \mbox{\hyperref[def:decomp]{p.~\pageref*{def:decomp}}}\\
+$a_j$, $m_j$, $S_0$, $S_j$, $B_j$ & block start, length, base $\{0\}$, union $S_{j-1}\cup P_j$ and $\max S_j$ & \mbox{\cref{sec:sublinear}} & \nameCref{lem:banach}~\ref*{lem:banach}, \mbox{\hyperref[def:blocks]{p.~\pageref*{def:blocks}}}\\
+$I$, $S_{\ge K}$, $\delta_K$, $L_j$, $d_0$ & window $[r,r+L)$, tail $\bigcup_{j\ge K}P_j$, $\min_{j\ge K}d_j$, scale $m_j d_j$ and $d_0=1$ & \mbox{\cref{sec:sublinear}} & proof, \mbox{\hyperref[lem:banach]{p.~\pageref*{lem:banach}}}\\
+$K_0$, $M_1$, $M_2$ & bound on initial runs and zero-gap starts & \mbox{\cref{sec:rigidity}} & proof, \mbox{\hyperref[def:rigvars]{p.~\pageref*{def:rigvars}}}\\
+$w_R$, $w_L$ & first point after $[M_1,M_1+nd)$ and last before $[M_2,M_2+nd)$ & \mbox{\cref{sec:rigidity}} & proof, \mbox{\hyperref[def:rigvars]{p.~\pageref*{def:rigvars}}}\\
+$L_2$, $u$, $v'$, $v''$ & competing run length and endpoints & \mbox{\cref{sec:rigidity}} & proof, \mbox{\hyperref[eq:Tstep]{p.~\pageref*{eq:Tstep}}}\\
+\end{longtable}
+
+\end{document}
