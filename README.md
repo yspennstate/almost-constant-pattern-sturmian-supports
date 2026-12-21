@@ -13,3 +13,7 @@ Le, Pavlov, and Schlortt asked whether almost constant pattern Sturmian sequence
 - `main.tex`, `main.pdf`: the paper (build with pdflatex).
 - `code/verify_pattern_sturmian.py`
 - `code/verify_pattern_sturmian.log`
+
+## Code
+
+With Python 3 (standard library only), run `python code/verify_pattern_sturmian.py`; its output is in `code/verify_pattern_sturmian.log` and ends with ALL_VERIFICATIONS_PASS.
